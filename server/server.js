@@ -18,7 +18,7 @@ const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
-  // set ALLOWED_ORIGIN on Render to your Vercel URL e.g. https://job-autofill.vercel.app
+  'https://workday-project.vercel.app',
   ...(process.env.ALLOWED_ORIGIN ? [process.env.ALLOWED_ORIGIN] : []),
 ];
 

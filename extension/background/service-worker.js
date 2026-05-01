@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = 'https://workday-project.onrender.com/api';
 
 // message router
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
