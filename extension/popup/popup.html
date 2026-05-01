@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Autofill</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- AUTH VIEW -->
+  <div id="view-auth" class="view">
+    <div class="logo-area">
+      <div class="logo-icon">⚡</div>
+      <h1>Job Autofill</h1>
+      <p>Sign in to enable smart autofill</p>
+    </div>
+
+    <div id="auth-error" class="error-msg hidden"></div>
+
+    <div id="form-login">
+      <input id="login-email" type="email" placeholder="Email address" autocomplete="email" />
+      <input id="login-password" type="password" placeholder="Password" autocomplete="current-password" />
+      <button id="btn-login" class="btn-primary">Sign In</button>
+      <button id="btn-goto-register" class="btn-link">Don't have an account? Register</button>
+    </div>
+
+    <div id="form-register" class="hidden">
+      <input id="reg-name" type="text" placeholder="Full name" />
+      <input id="reg-email" type="email" placeholder="Email address" />
+      <input id="reg-password" type="password" placeholder="Password (min 6 chars)" />
+      <button id="btn-register" class="btn-primary">Create Account</button>
+      <button id="btn-goto-login" class="btn-link">Already have an account? Sign in</button>
+    </div>
+  </div>
+
+  <!-- MAIN VIEW -->
+  <div id="view-main" class="view hidden">
+    <div class="main-header">
+      <div class="user-info">
+        <div class="avatar" id="user-avatar">JD</div>
+        <div>
+          <div class="user-name" id="user-name">John Doe</div>
+          <div class="user-email" id="user-email">john@example.com</div>
+        </div>
+      </div>
+      <button id="btn-logout" class="btn-icon" title="Logout">⏻</button>
+    </div>
+
+    <!-- Resume Status Card -->
+    <div id="resume-card" class="card">
+      <div class="card-header">
+        <span class="card-icon">📄</span>
+        <span class="card-title">Resume</span>
+        <span id="resume-status-badge" class="badge badge-gray">Loading...</span>
+      </div>
+      <div id="resume-details" class="resume-details hidden">
+        <div class="detail-row">
+          <span class="detail-label">Name</span>
+          <span id="detail-name" class="detail-value">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Email</span>
+          <span id="detail-email" class="detail-value">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Skills</span>
+          <span id="detail-skills" class="detail-value">—</span>
+        </div>
+      </div>
+      <button id="btn-upload-trigger" class="btn-secondary btn-sm">
+        Upload / Replace Resume
+      </button>
+      <input id="resume-file-input" type="file" accept=".pdf,.doc,.docx" class="hidden" />
+    </div>
+
+    <!-- Page Detection Card -->
+    <div id="page-card" class="card">
+      <div class="card-header">
+        <span class="card-icon">🔍</span>
+        <span class="card-title">Current Page</span>
+        <span id="page-status-badge" class="badge badge-gray">Checking...</span>
+      </div>
+      <div id="field-count-row" class="detail-row hidden">
+        <span class="detail-label">Fields detected</span>
+        <span id="field-count" class="detail-value">—</span>
+      </div>
+    </div>
+
+    <!-- Upload Progress -->
+    <div id="upload-progress" class="hidden">
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div id="upload-status-text" class="status-text">Parsing resume...</div>
+    </div>
+
+    <!-- Autofill Button -->
+    <button id="btn-autofill" class="btn-autofill" disabled>
+      <span id="autofill-btn-text">⚡ Autofill Application</span>
+    </button>
+
+    <div id="autofill-result" class="result-msg hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

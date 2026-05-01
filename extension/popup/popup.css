@@ -1,0 +1,243 @@
+/* ── Reset & Base ─────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 340px;
+  min-height: 200px;
+  background: #0f0f1a;
+  color: #f3f4f6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  padding: 16px;
+  line-height: 1.5;
+}
+
+.hidden { display: none !important; }
+
+.view { display: flex; flex-direction: column; gap: 12px; }
+
+/* ── Logo Area ────────────────────────────────────────────────── */
+.logo-area {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+.logo-icon {
+  font-size: 36px;
+  margin-bottom: 6px;
+}
+.logo-area h1 {
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #818cf8, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.logo-area p {
+  color: #6b7280;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+/* ── Inputs ───────────────────────────────────────────────────── */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: #f3f4f6;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus { border-color: #6366f1; }
+input::placeholder { color: #6b7280; }
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+.btn-primary {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: #9ca3af;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.07); color: #f3f4f6; }
+
+.btn-sm { padding: 6px 10px; font-size: 12px; }
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #818cf8;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+  padding: 2px;
+  width: 100%;
+  transition: color 0.2s;
+}
+.btn-link:hover { color: #c084fc; }
+
+.btn-icon {
+  background: rgba(255,255,255,0.07);
+  border: none;
+  border-radius: 6px;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 5px 8px;
+  transition: all 0.2s;
+}
+.btn-icon:hover { background: rgba(239,68,68,0.15); color: #f87171; }
+
+/* ── Autofill Button ─────────────────────────────────────────── */
+.btn-autofill {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+}
+.btn-autofill:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(99, 102, 241, 0.5);
+}
+.btn-autofill:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* ── Cards ────────────────────────────────────────────────────── */
+.card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-icon { font-size: 14px; }
+.card-title { font-size: 13px; font-weight: 600; color: #e5e7eb; flex: 1; }
+
+/* ── Badges ───────────────────────────────────────────────────── */
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.badge-gray    { background: rgba(156,163,175,0.15); color: #9ca3af; }
+.badge-green   { background: rgba(74,222,128,0.15); color: #4ade80; }
+.badge-yellow  { background: rgba(251,191,36,0.15); color: #fbbf24; }
+.badge-red     { background: rgba(248,113,113,0.15); color: #f87171; }
+.badge-blue    { background: rgba(96,165,250,0.15); color: #60a5fa; }
+
+/* ── Detail Rows ──────────────────────────────────────────────── */
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+.detail-label { color: #6b7280; }
+.detail-value { color: #d1d5db; font-weight: 500; text-align: right; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── Main Header ─────────────────────────────────────────────── */
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.user-info { display: flex; align-items: center; gap: 10px; }
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+.user-name { font-size: 13px; font-weight: 600; color: #f3f4f6; }
+.user-email { font-size: 11px; color: #6b7280; }
+
+/* ── Resume Details ──────────────────────────────────────────── */
+.resume-details { display: flex; flex-direction: column; gap: 4px; }
+
+/* ── Progress ────────────────────────────────────────────────── */
+.progress-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  animation: indeterminate 1.5s ease infinite;
+}
+@keyframes indeterminate {
+  0% { width: 0; margin-left: 0; }
+  50% { width: 60%; margin-left: 20%; }
+  100% { width: 0; margin-left: 100%; }
+}
+.status-text { color: #9ca3af; font-size: 11px; text-align: center; margin-top: 4px; }
+
+/* ── Messages ────────────────────────────────────────────────── */
+.error-msg {
+  background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.3);
+  color: #f87171;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.result-msg {
+  text-align: center;
+  font-size: 12px;
+  padding: 6px;
+  border-radius: 8px;
+}
+.result-msg.success { background: rgba(74,222,128,0.1); color: #4ade80; }
+.result-msg.error   { background: rgba(239,68,68,0.1); color: #f87171; }

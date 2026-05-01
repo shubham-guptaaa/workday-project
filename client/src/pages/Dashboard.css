@@ -1,0 +1,422 @@
+/* Dashboard Page Styles */
+
+.dashboard-page {
+  min-height: 100vh;
+  background: var(--bg-base);
+}
+
+/* ── Header ───────────────────────────────────────────────────── */
+.dashboard-header {
+  background: rgba(15, 15, 30, 0.85);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.dash-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+}
+
+.dash-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dash-logo-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.dash-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.dash-username {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* ── Main Layout ──────────────────────────────────────────────── */
+.dashboard-main {
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 900px;
+}
+
+/* ── Hero ─────────────────────────────────────────────────────── */
+.dash-hero {
+  position: relative;
+  padding: 20px 0 8px;
+}
+
+.dash-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dash-hero-text {}
+
+.dash-hero h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dash-hero p {
+  color: var(--text-secondary);
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+/* ── Section Card ─────────────────────────────────────────────── */
+/* ── Completeness bar ──────────────────────────────────────────── */
+.completeness-bar-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.completeness-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.completeness-pct {
+  font-weight: 700;
+  font-size: 13px;
+}
+.pct-green  { color: var(--success); }
+.pct-yellow { color: var(--warning); }
+.pct-red    { color: var(--error); }
+
+/* ── No resume hint ─────────────────────────────────────────────── */
+.no-resume-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 48px 24px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  text-align: center;
+}
+.no-resume-icon { font-size: 40px; }
+.no-resume-hint h3 { font-size: 16px; font-weight: 700; }
+.no-resume-hint p { font-size: 13px; color: var(--text-secondary); max-width: 380px; }
+
+/* ── Spin animation ─────────────────────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin-icon { animation: spin 1s linear infinite; }
+
+.section-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+}
+
+.section-header h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.section-actions { display: flex; gap: 8px; }
+
+/* ── Dropzone ─────────────────────────────────────────────────── */
+.dropzone {
+  border: 2px dashed rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: rgba(255,255,255,0.02);
+}
+
+.dropzone:hover {
+  border-color: var(--accent);
+  background: rgba(99,102,241,0.05);
+}
+
+.dropzone--active {
+  border-color: var(--accent);
+  background: rgba(99,102,241,0.08);
+}
+
+.dropzone--disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.dropzone-icon {
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+.spin-icon { animation: spin 1s linear infinite; }
+
+.dropzone-text {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dropzone-text strong { font-size: 14px; color: var(--text-primary); }
+.dropzone-text span { font-size: 12px; color: var(--text-muted); }
+
+/* ── Parsing Progress ─────────────────────────────────────────── */
+.parsing-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.parsing-progress span { font-size: 12px; color: var(--text-muted); text-align: center; }
+
+.progress-indeterminate {
+  width: 40% !important;
+  animation: indeterminate 1.5s ease infinite;
+}
+
+@keyframes indeterminate {
+  0% { margin-left: 0; width: 30%; }
+  50% { margin-left: 40%; width: 40%; }
+  100% { margin-left: 100%; width: 10%; }
+}
+
+/* ── Profile Grid ─────────────────────────────────────────────── */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .profile-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Info Section ─────────────────────────────────────────────── */
+.info-section {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-section-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-rows { display: flex; flex-direction: column; gap: 8px; }
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.info-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+.info-empty { color: var(--text-muted); font-weight: 400; }
+
+.info-edit-input {
+  padding: 5px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+  width: 150px;
+  text-align: right;
+}
+
+/* ── Collapsible Sections ─────────────────────────────────────── */
+.collapsible-section {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.03);
+  border: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.collapsible-header:hover { background: rgba(255,255,255,0.06); }
+.collapsible-header span:not(.badge):not(.collapsible-chevron) { color: var(--text-primary); flex: 1; }
+.collapsible-chevron { margin-left: auto; }
+
+.collapsible-body {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Skills ───────────────────────────────────────────────────── */
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tag {
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(99,102,241,0.1);
+  border: 1px solid rgba(99,102,241,0.2);
+  color: #a5b4fc;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ── Experience / Education ───────────────────────────────────── */
+.exp-entry {
+  padding: 12px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.exp-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.exp-company { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.exp-dates { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+.exp-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+/* ── Extension CTA ────────────────────────────────────────────── */
+.extension-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: rgba(16,185,129,0.06);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: 14px;
+}
+
+.cta-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(16,185,129,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--success);
+  flex-shrink: 0;
+}
+
+.extension-cta h3 { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.extension-cta p { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
